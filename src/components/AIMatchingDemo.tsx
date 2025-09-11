@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import { aiMatchingService } from "@/services/aiMatching";
+import { sampleMNCInternships } from "@/data/sampleCompanies";
 import { Zap, Users, Building2, Target, CheckCircle, Clock } from "lucide-react";
 
 interface DemoCandidate {
@@ -85,30 +86,18 @@ const AIMatchingDemo = () => {
     }
   ];
 
-  const demoInternships: DemoInternship[] = [
-    {
-      id: "DEMO_INT_001",
-      title: "Software Development Intern",
-      description: "Work on cutting-edge technology projects",
-      skills: "Python, Java, Data Analysis, Problem Solving",
-      location: "Bangalore",
-      qualificationRequired: "graduate",
-      slots: 2,
-      filledSlots: 0,
-      companyName: "TechCorp India"
-    },
-    {
-      id: "DEMO_INT_002", 
-      title: "Digital Marketing Intern",
-      description: "Create and manage digital marketing campaigns",
-      skills: "Digital Marketing, Content Writing, Social Media, Analytics",
-      location: "Delhi",
-      qualificationRequired: "graduate", 
-      slots: 1,
-      filledSlots: 0,
-      companyName: "MarketPro Solutions"
-    }
-  ];
+  // Use real MNC data from sample companies (first 3 for demo)
+  const demoInternships: DemoInternship[] = sampleMNCInternships.slice(0, 3).map(internship => ({
+    id: internship.id,
+    title: internship.title,
+    description: internship.description,
+    skills: internship.skills,
+    location: internship.location,
+    qualificationRequired: internship.qualificationRequired,
+    slots: Math.min(internship.slots, 3), // Limit slots for demo
+    filledSlots: 0,
+    companyName: internship.companyName
+  }));
 
   const runDemoMatching = async () => {
     setIsRunning(true);

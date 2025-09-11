@@ -33,7 +33,9 @@ const CandidateRegister = () => {
     preferredSectors: [] as string[],
     preferredLocations: [] as string[],
     hasGovernmentJob: false,
-    previousParticipation: false
+    previousParticipation: false,
+    resume: null as File | null,
+    certificates: [] as File[]
   });
 
   const handleInputChange = (field: string, value: any) => {
@@ -237,6 +239,53 @@ const CandidateRegister = () => {
                         onChange={(e) => handleInputChange("skills", e.target.value)}
                         placeholder="e.g., Python, Data Analysis, Communication, Project Management"
                       />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Resume & Certificates Upload */}
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-semibold flex items-center gap-2 mb-4">
+                    <Upload className="w-5 h-5 text-primary" />
+                    Resume & Certificates
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="resume">Upload Resume *</Label>
+                      <Input
+                        id="resume"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.txt,.pdf,.doc,.docx"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            handleInputChange("resume", file);
+                          }
+                        }}
+                        className="cursor-pointer"
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Supported formats: JPG, JPEG, PNG, TXT, PDF, DOC, DOCX
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="certificates">Upload Certificates (Optional)</Label>
+                      <Input
+                        id="certificates"
+                        type="file"
+                        multiple
+                        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                        onChange={(e) => {
+                          const files = Array.from(e.target.files || []);
+                          handleInputChange("certificates", files);
+                        }}
+                        className="cursor-pointer"
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Upload educational/skill certificates for verification
+                      </p>
                     </div>
                   </div>
                 </div>
