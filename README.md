@@ -2,7 +2,9 @@
 
 A matching platform for the PM Internship Scheme: candidates and companies register, an LLM-assisted engine scores every candidate–internship pair, and an admin dashboard monitors how fair the resulting allocation is.
 
-<!-- ![InternSetu](docs/screenshot.png) -->
+**[Live demo →](https://equitable-internship-hub.vercel.app)**
+
+![InternSetu home page](docs/screenshot.png)
 
 > Student prototype, built for a hackathon. Not affiliated with or endorsed by any government body.
 
@@ -48,3 +50,7 @@ The app runs without a Gemini key — matching falls back to the rule-based path
 
 - Candidate and company records are kept in `localStorage`; the Supabase client is wired but persistence isn't moved over yet.
 - The fairness rubric is hand-tuned, not learned, and hasn't been tested against a real applicant pool.
+
+## License
+
+[MIT](LICENSE)
