@@ -83,7 +83,7 @@ const Home = () => {
             <div className="flex flex-wrap justify-center gap-4 mb-12">
               <Badge variant="secondary" className="px-4 py-2 text-sm">
                 <Shield className="w-4 h-4 mr-2" />
-                Government Certified
+                Student Prototype
               </Badge>
               <Badge variant="secondary" className="px-4 py-2 text-sm">
                 <Target className="w-4 h-4 mr-2" />

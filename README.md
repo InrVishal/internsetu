@@ -1,73 +1,50 @@
-# Welcome to your Lovable project
+# InternSetu — Fair Internship Allocation
 
-## Project info
+A matching platform for the PM Internship Scheme: candidates and companies register, an LLM-assisted engine scores every candidate–internship pair, and an admin dashboard monitors how fair the resulting allocation is.
 
-**URL**: https://lovable.dev/projects/566bde3a-5a6f-46b7-a9d6-1f6fcf16a281
+<!-- ![InternSetu](docs/screenshot.png) -->
 
-## How can I edit this code?
+> Student prototype, built for a hackathon. Not affiliated with or endorsed by any government body.
 
-There are several ways of editing your application.
+## The matching engine
 
-**Use Lovable**
+Each pair gets a score out of 100:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/566bde3a-5a6f-46b7-a9d6-1f6fcf16a281) and start prompting.
+| Component | Weight |
+|---|---|
+| Skill overlap | 40 |
+| Qualification fit | 25 |
+| Location alignment | 15 |
+| Academic performance | 10 |
+| Experience relevance | 10 |
 
-Changes made via Lovable will be committed automatically to this repo.
+On top of the base score, explicit **fairness boosts** are added — reserved category (+8), family income under ₹3L (+5), rural district (+10) — and reported separately from the base score, so a reviewer can always see how much of a match came from merit and how much from the boost. Nothing is hidden inside a black box.
 
-**Use your preferred IDE**
+Gemini scores each pair with reasoning in natural language. **Every AI call has a deterministic fallback**: if the API is down, rate-limited, or returns malformed JSON, the same weighted rubric runs locally in TypeScript and the app keeps working. This is the part I'd point at in a review.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Features
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Candidate and company registration with eligibility screening against the scheme criteria.
+- Resume analysis — skills, experience and education extracted from a PDF or image upload.
+- Candidate, company and admin dashboards.
+- Fairness monitoring: rural vs urban representation against a 30% target, overall allocation rate, average match score.
+- Certificate generation for completed placements.
 
-Follow these steps:
+## Stack
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+React 18 · TypeScript · Vite · Tailwind + shadcn/ui · Supabase · Google Gemini · Recharts
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Run it
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
+cp .env.example .env     # add VITE_GEMINI_API_KEY
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app runs without a Gemini key — matching falls back to the rule-based path.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Known limits
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/566bde3a-5a6f-46b7-a9d6-1f6fcf16a281) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- Candidate and company records are kept in `localStorage`; the Supabase client is wired but persistence isn't moved over yet.
+- The fairness rubric is hand-tuned, not learned, and hasn't been tested against a real applicant pool.
